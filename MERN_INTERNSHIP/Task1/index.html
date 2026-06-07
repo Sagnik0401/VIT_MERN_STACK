@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Survey Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <form>
+            <label>Name *</label>
+
+            <div class="name">
+                <div>
+                    <input type="text">
+                    <p>First</p>
+                </div>
+
+                <div>
+                    <input type="text">
+                    <p>Last</p>
+                </div>
+            </div>
+
+            <label>Email *</label>
+            <input type="email" class="email">
+
+            <label>Your Experience *</label>
+
+            <div class="stars">
+                ★ ★ ★ ★ ★
+            </div>
+
+            <p>
+                Overall, how would you rate your experience with us?
+            </p>
+
+            <label>How satisfied are you with *</label>
+
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Very Unsatisfied</th>
+                    <th>Unsatisfied</th>
+                    <th>Neutral</th>
+                    <th>Satisfied</th>
+                    <th>Very Satisfied</th>
+                </tr>
+
+                <tr>
+                    <td id="purchase">Purchase</td>
+                    <td><input type="radio" name="p"></td>
+                    <td><input type="radio" name="p"></td>
+                    <td><input type="radio" name="p"></td>
+                    <td><input type="radio" name="p"></td>
+                    <td><input type="radio" name="p"></td>
+                </tr>
+
+                <tr>
+                    <td id="service">Service</td>
+                    <td><input type="radio" name="s"></td>
+                    <td><input type="radio" name="s"></td>
+                    <td><input type="radio" name="s"></td>
+                    <td><input type="radio" name="s"></td>
+                    <td><input type="radio" name="s"></td>
+                </tr>
+
+                <tr>
+                    <td id="company">Company Overall</td>
+                    <td><input type="radio" name="c"></td>
+                    <td><input type="radio" name="c"></td>
+                    <td><input type="radio" name="c"></td>
+                    <td><input type="radio" name="c"></td>
+                    <td><input type="radio" name="c"></td>
+                </tr>
+            </table>
+
+            <label>How likely are you to *</label>
+
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Very Unlikely</th>
+                    <th>Unlikely</th>
+                    <th>Neutral</th>
+                    <th>Likely</th>
+                    <th>Very Likely</th>
+                </tr>
+
+                <tr>
+                    <td id="buy">Buy from us again</td>
+                    <td><input type="radio" name="b"></td>
+                    <td><input type="radio" name="b"></td>
+                    <td><input type="radio" name="b"></td>
+                    <td><input type="radio" name="b"></td>
+                    <td><input type="radio" name="b"></td>
+                </tr>
+
+                <tr>
+                    <td id="recommend-product">Recommend our product to others</td>
+                    <td><input type="radio" name="r1"></td>
+                    <td><input type="radio" name="r1"></td>
+                    <td><input type="radio" name="r1"></td>
+                    <td><input type="radio" name="r1"></td>
+                    <td><input type="radio" name="r1"></td>
+                </tr>
+
+                <tr>
+                    <td id="recommend-company">Recommend our company to others</td>
+                    <td><input type="radio" name="r2"></td>
+                    <td><input type="radio" name="r2"></td>
+                    <td><input type="radio" name="r2"></td>
+                    <td><input type="radio" name="r2"></td>
+                    <td><input type="radio" name="r2"></td>
+                </tr>
+
+            </table>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

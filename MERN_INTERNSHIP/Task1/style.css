@@ -1,0 +1,79 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+.container {
+    width: 700px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.name {
+    display: flex;
+    gap: 20px;
+}
+
+.name input {
+    width: 250px;
+}
+
+input {
+    padding: 6px;
+    border: 1px solid #ccc;
+}
+
+.email {
+    width: 530px;
+}
+
+p {
+    margin: 5px 0;
+    font-size: 12px;
+}
+
+.stars {
+    color: orange;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border: none;
+}
+
+th,td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+td:first-child {
+    text-align: left;
+    width: 180px;
+}
+
+th {
+    background: white;
+    font-weight: normal;
+}
+
+#purchase,#company,#buy,#recommend-company{
+    background:#f0f0f0;
+}
+
+tr:nth-child(even){
+    background: #f0f0f0;
+}
