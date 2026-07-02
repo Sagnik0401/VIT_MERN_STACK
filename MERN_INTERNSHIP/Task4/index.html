@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Training Institute</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #1e2a38;
+            color: #333;
+        }
+
+        header {
+            background-color: #2c3e50;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #5a738e;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            color: #ffffff;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+            border: 1px solid transparent;
+        }
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid #7f8c8d;
+        }
+
+
+        section {
+            min-height: 100vh;
+            padding: 100px 40px 40px 40px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section-title {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        #home {
+            background: linear-gradient(to bottom, #dbe9f4, #ffffff);
+            color: #2c3e50;
+        }
+        #home .section-title {
+            color: #2c3e50;
+            text-shadow: none;
+            margin-bottom: 10px;
+        }
+        #home h3 {
+            font-weight: normal;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .media-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            border-radius: 5px;
+            background-color: #000;
+        }
+        audio {
+            width: 100%;
+            height: 40px;
+        }
+        .audio-label {
+            font-size: 14px;
+            color: #666;
+            align-self: flex-start;
+        }
+
+        #courses {
+            background: url('https://www.transparenttextures.com/patterns/denim.png') #2c4766;
+        }
+        .courses-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 900px;
+        }
+        .course-card {
+            background-color: #fdf6e3;
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        .course-card ol {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .course-card ul {
+            font-size: 16px;
+            font-weight: normal;
+            margin-top: 10px;
+            margin-left: 20px;
+            list-style-type: disc;
+            color: #555;
+        }
+        .course-card ul li {
+            margin-bottom: 8px;
+        }
+
+        #schedule {
+            background: linear-gradient(to bottom, #7a5c43, #4a3623);
+        }
+        table {
+            width: 100%;
+            max-width: 800px;
+            border-collapse: collapse;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            background-color: #fdf6e3;
+        }
+        th {
+            background: linear-gradient(to bottom, #c0392b, #962d22);
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            text-align: center;
+            border: 1px solid #7a241b;
+        }
+        td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #d3c7b1;
+            font-weight: 500;
+        }
+        tr:nth-child(even) {
+            background-color: #f4ebd8;
+        }
+
+        #register {
+            background: url('https://www.transparenttextures.com/patterns/denim.png') #34495e;
+        }
+        form {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+        }
+        .form-group label {
+            width: 120px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 2px;
+            background-color: #f0f0f0;
+        }
+        .form-group textarea {
+            resize: vertical;
+            height: 80px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            color: white;
+            align-items: center;
+        }
+        .radio-group input {
+            margin-right: 5px;
+        }
+        button[type="submit"] {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            align-self: center;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(to bottom, #c0392b, #a5281b);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <header>
+        <h1>&#9776; ABC Training Institute</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#register">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. Home Section -->
+    <section id="home">
+        <h2 class="section-title">Welcome to ABC Training Institute</h2>
+        <h3>Empowering Your Future with Quality Education</h3>
+        
+        <div class="media-container">
+            <!-- Media Tags -->
+            <video controls poster="https://via.placeholder.com/700x400.png?text=LEARN+TO+CODE">
+                <source src="dummy-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <div class="audio-label">Introductory Audio: The Future of Tech</div>
+            <audio controls>
+                <source src="dummy-audio.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </section>
+
+    <!-- 3. Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">Our Courses</h2>
+        <div class="courses-container">
+            <!-- Lists Integration -->
+            <div class="course-card">
+                <ol>
+                    <li>Web Development:
+                        <ul>
+                            <li>HTML & CSS</li>
+                            <li>JavaScript</li>
+                            <li>React JS</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            <div class="course-card">
+                <ol start="2">
+                    <li>Programming Languages:
+                        <ul>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>C++</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Course Schedule Section -->
+    <section id="schedule">
+        <h2 class="section-title">Course Schedule</h2>
+        <!-- Table Integration -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Trainer</th>
+                    <th>Duration</th>
+                    <th>Mode</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HTML & CSS</td>
+                    <td>Ashoka</td>
+                    <td>2 Weeks</td>
+                    <td>Online</td>
+                </tr>
+                <tr>
+                    <td>Java</td>
+                    <td>Ms. Rahul</td>
+                    <td>4 Weeks</td>
+                    <td>Offline</td>
+                </tr>
+                <tr>
+                    <td>React JS</td>
+                    <td>Mr. Anita</td>
+                    <td>3 Weeks</td>
+                    <td>Online</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 5. Student Registration Form -->
+    <section id="register">
+        <h2 class="section-title">Student Registration</h2>
+        <!-- Form Integration -->
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="course">Select Course:</label>
+                <select id="course" name="course">
+                    <option value="html-css">HTML & CSS</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="react">React JS</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" checked> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message"></textarea>
+            </div>
+            
+            <button type="submit">Register Now</button>
+        </form>
+    </section>
+
+</body>
+</html>
